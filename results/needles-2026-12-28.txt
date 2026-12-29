@@ -1,0 +1,8 @@
+Qwen4-35B-A3B SC117 abliterated GSQ-RCO-IQ3_XXS on Strata q4_lite, 1,048,576 context, 2026-12-28.
+Each line is `scripts/needle.py --url http://127.0.0.1:8001 --repeats N --max-tokens 40` (thinking off, passphrase at half depth).
+
+repeats 30000 (~300K):
+NEEDLE PASS prompt_n=300068 prefill=7931.2 t/s decode=170.8 t/s wall=38.0s answer='FALCON-NEBULA-7391'
+
+repeats 90000 (~876K; Strata tokenizer count):
+NEEDLE PASS prompt_n=875738 prefill=6251.6 t/s decode=251.0 t/s wall=140.5s answer='FALCON-NEBULA-7391'

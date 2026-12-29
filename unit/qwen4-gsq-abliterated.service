@@ -1,0 +1,30 @@
+[Unit]
+Description=Qwen4-35B-A3B SC117 abliterated GSQ-RCO-IQ3_XXS (Strata q4_lite)
+# Never give up on restarts. The back-off below keeps a broken start from
+# hammering the GPU and the disk.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=QWEN4_ENV=%h/.config/qwen4-gsq-abliterated.env
+ExecStart=%h/.local/bin/qwen4-gsq-abliterated.sh
+Restart=always
+RestartSec=10
+# systemd 254 or newer; older versions ignore these two and retry every 10 s.
+RestartSteps=5
+RestartMaxDelaySec=300
+# SIGTERM goes to the supervisor only, which stops the server first so that the
+# engine can write its sessions to the SSD tier. With the default KillMode the
+# engine is signalled at the same moment and those sessions are lost.
+KillMode=mixed
+TimeoutStopSec=75
+# Host-RAM ceiling. The engine keeps the routed experts resident in host RAM
+# by design, and the conversation cache is host memory too. The measured lane
+# uses about 40 GiB of process-tree RSS; the cap sits above that and below a
+# runaway.
+MemoryMax=75000M
+# The GPU cap is enforced by the supervisor: the engine sizes its own expert
+# cache and exposes no VRAM budget flag.
+
+[Install]
+WantedBy=default.target
