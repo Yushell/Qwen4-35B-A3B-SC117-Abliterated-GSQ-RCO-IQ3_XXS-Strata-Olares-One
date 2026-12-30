@@ -1,7 +1,7 @@
 # Qwen4-35B-A3B · SC117 abliterated GSQ-RCO-IQ3_XXS · Strata q4_lite on Olares One
 
-A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated GSQ-RCO-IQ3_XXS** tensor transplant (3.25 bits per weight), served by the **Strata 0.2.46** q4_lite shape (Control 0.1.98, engine 0.1.97) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
-Updated 2026-12-30: engine 0.1.97 improvement window found no tuning gain; see `results/2026-12-30-strata-0.2.46-window.md`.
+A serving recipe for **Qwen4-35B-A3B** (35B MoE, 3B active, 1M native context, vision) on a single **Olares One** (RTX 5090 Laptop, 24 GB VRAM, 91 GB RAM). The checkpoint is the **SC117 abliterated GSQ-RCO-IQ3_XXS** tensor transplant (3.25 bits per weight), served by the **Strata 0.2.47** q4_lite shape (Control 0.1.99, engine 0.1.99) at the model's full **1,048,576 context**, with int8 KV streaming, DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
+Updated 2026-12-30: Strata 0.2.47 (engine/Control 0.1.99) measured: sampled explain +2.7 % / code +3.9 %, greedy essay -10 % (new text), 60K needle decode -2.7 %; panel equal within noise; see `results/2026-12-30-strata-0.2.47-window.md` (tuning window on 0.1.97: `results/2026-12-30-strata-0.2.46-window.md`).
 
 Everything here was measured on this hardware class in December 2026. The weights are not hosted here. This repo is the config, the unit, the probes and the measured record. The companion recipe for the same shape on the UD-IQ4_XS pack is [Qwen4-35B-A3B-SC117-Abliterated-UD-IQ4_XS-Strata-Olares-One](https://github.com/Yushell/Qwen4-35B-A3B-SC117-Abliterated-UD-IQ4_XS-Strata-Olares-One).
 
@@ -26,7 +26,7 @@ The full attribution list is at the end of this README.
 | Metric | Result |
 |---|---|
 | Served id | `qwen4-35b-a3b-ud-iq4_xs` (one request at a time; the config keeps a stock build name, see The model-name quirk) |
-| Engine | Strata **0.1.94** (Control 0.1.94), q4_lite shape, sm_120, CUDA 13.0 |
+| Engine | Strata **0.2.47** (Control 0.1.99, engine 0.1.99), q4_lite shape, sm_120, CUDA 13.0 (rows dated 2026-12-28 in this table were measured on 0.1.94; the 0.2.47 window is in `results/2026-12-30-strata-0.2.47-window.md`) |
 | Context | **1,048,576**, the model's native window |
 | Decode at normal temperatures, DFlash2 | **269.3 t/s** on a technical explanation (4 x 1,000 tokens), **328.6 t/s** on code (2 x 1,000), **265.6 t/s** on a 5K-system-prompt chat (3), **344.6 t/s** inside a 177,726-token session (3 x 900): server default sampling, fixed seeds, `scripts/sampled-probe.py` (engine 0.1.94, 2026-12-28) |
 | Decode at temperature 0, DFlash2 | **487.7 t/s** on a 300-word essay prompt (2,642 tokens); the contract leg read 308 to 390 t/s on a 3,658-token prompt over four runs (2026-12-28) |
@@ -64,7 +64,7 @@ DFlash2 drafting loads no MTP layer and takes 404 MiB instead of about 826, whic
 
 ## Get the weights and build the pack
 
-Prerequisites: Strata 0.1.94 installed with the q4_lite shape, CUDA 13.0, the `strata` CLI, about 66 GB of free disk (weights 49.7 GB, trunk view 15.05 GB, pack 1.8 GB), Pillow for the OCR leg, and the control component's Python at `control/0.1.94/python/bin/python3.12`.
+Prerequisites: Strata 0.2.47 installed with the q4_lite shape, CUDA 13.0, the `strata` CLI, about 66 GB of free disk (weights 49.7 GB, trunk view 15.05 GB, pack 1.8 GB), Pillow for the OCR leg, and the control component's Python at `control/0.1.99/python/bin/python3.12` (the recipe was first written on 0.1.94; the config's engine paths follow `control/<ver>` and `engine/<ver>`).
 
 1. Fetch the big files (SHA-256 checked; curl with aria2c fallback):
 

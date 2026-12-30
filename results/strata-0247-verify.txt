@@ -1,0 +1,8 @@
+CHECK served_id PASS model=qwen4-35b-a3b-ud-iq4_xs n_ctx=1048576
+CHECK served_context PASS n_ctx=1048576 want=1048576
+CHECK chat_generation PASS content='READY'
+CHECK prefill_decode PASS prompt_n=3658 prefill=8270.4 t/s decode=277.5 t/s wall=0.6s
+CHECK tool_call PASS names=['get_weather']
+CHECK vision_ocr PASS content='BLUE-FALCON-42'
+SUMMARY ALL_PASS
+NEEDLE PASS prompt_n=60068 prefill=8897.4 t/s decode=238.1 t/s wall=6.8s answer='FALCON-NEBULA-7391'
