@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 · 2026-12-30
+
+- Control moved to **0.1.98** and vision to engine **0.1.97**; lane engine is 0.1.97 (Strata 0.2.46). No tuning change; 1M context, DFlash2, kv-resident 32768, IQ4_NL PLE and the env block stay.
+- Improvement window: tested kv-resident 131072, 512K context, Q8_0 PLE, env defaults and `STRATA_KQP_PARALLEL=0`; none beat the current config on sampled or deep decode, so all reverted. `--spec 8` is not accepted via EXTRA_ARGS. Details: `results/2026-12-30-strata-0.2.46-window.md`.
+- Final verify: contract ALL_PASS and 60K needle PASS on engine 0.1.97.
+
 ## v1.0.0 · 2026-12-28
 
 - Initial release: serving recipe for Qwen4-35B-A3B on an Olares One served by Strata 0.1.94 q4_lite (Control 0.1.94) from the **SC117 abliterated GSQ-RCO-IQ3_XXS** pack at the full 1,048,576 context, with DFlash2 drafting, CPU vision and an OpenAI-compatible API on `:8001`.
